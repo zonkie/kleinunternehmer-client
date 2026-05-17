@@ -1,0 +1,53 @@
+<Window x:Class="Kleinunternehmer.Client.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kleinunternehmer Login"
+        Height="360"
+        Width="460"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Kleinunternehmer Client"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Margin="0,0,0,18" />
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+            <TextBlock Text="API Basis-URL" />
+            <TextBox x:Name="BaseUrlTextBox" Text="http://localhost:8086" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock Text="API Token" />
+            <PasswordBox x:Name="TokenPasswordBox" />
+        </StackPanel>
+
+        <CheckBox Grid.Row="3"
+                  x:Name="RememberTokenCheckBox"
+                  Content="Token lokal speichern"
+                  IsChecked="True"
+                  Margin="0,0,0,10" />
+
+        <StackPanel Grid.Row="4">
+            <Button Content="Verbinden"
+                    Height="34"
+                    Click="ConnectButton_Click" />
+
+            <Button Content="Gespeicherten Token löschen"
+                    Margin="0,8,0,0"
+                    Click="ClearTokenButton_Click" />
+
+            <TextBlock x:Name="StatusTextBlock"
+                       Margin="0,14,0,0"
+                       TextWrapping="Wrap"
+                       Foreground="Gray" />
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,378 @@
+<Window x:Class="Kleinunternehmer.Client.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kleinunternehmer Client"
+        Height="800"
+        Width="1280"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <DockPanel>
+            <Border DockPanel.Dock="Top" Padding="12" Background="Coral">
+                <DockPanel>
+                    <TextBlock Text="Kleinunternehmer Client"
+                               Foreground="White"
+                               FontSize="18"
+                               FontWeight="Bold" />
+
+                    <Button DockPanel.Dock="Right" Background="Coral"
+                            Width="120"
+                            Content="Alles aktualisieren"
+                            Click="RefreshAllButton_Click" />
+                </DockPanel>
+            </Border>
+
+            <StatusBar DockPanel.Dock="Bottom" Background="Coral">
+                <StatusBarItem>
+                    <TextBlock x:Name="StatusTextBlock" Text="Bereit" />
+                </StatusBarItem>
+            </StatusBar>
+
+            <TabControl Margin="12">
+                <TabItem Header="Dashboard">
+                    <ScrollViewer Margin="8">
+                        <StackPanel>
+                            <Button Content="Dashboard aktualisieren"
+                                    HorizontalAlignment="Left"
+                                    Click="RefreshDashboardButton_Click"
+                                    Margin="0,0,0,12" />
+
+                            <UniformGrid Columns="4" Margin="0,0,0,16">
+                                <Border Background="White" CornerRadius="10" Padding="16" Margin="0,0,10,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Umsatz Jahr" Foreground="Gray" />
+                                        <TextBlock x:Name="DashboardRevenueTextBlock" FontSize="26" FontWeight="Bold" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="White" CornerRadius="10" Padding="16" Margin="0,0,10,0">
+                                    <StackPanel>
+                                        <TextBlock Text="EntwÜrfe" Foreground="Gray" />
+                                        <TextBlock x:Name="DashboardDraftTextBlock" FontSize="26" FontWeight="Bold" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="White" CornerRadius="10" Padding="16" Margin="0,0,10,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Finalisiert" Foreground="Gray" />
+                                        <TextBlock x:Name="DashboardFinalTextBlock" FontSize="26" FontWeight="Bold" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="White" CornerRadius="10" Padding="16">
+                                    <StackPanel>
+                                        <TextBlock Text="Bezahlt" Foreground="Gray" />
+                                        <TextBlock x:Name="DashboardPaidTextBlock" FontSize="26" FontWeight="Bold" />
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+
+                            <GroupBox Header="§19 UStG Schwelle" Padding="12">
+                                <StackPanel>
+                                    <TextBlock x:Name="DashboardThresholdTextBlock" Margin="0,0,0,8" />
+                                    <ProgressBar x:Name="DashboardThresholdProgressBar"
+                                                 Height="24"
+                                                 Minimum="0"
+                                                 Maximum="100"
+                                                 Value="50"
+                                                 Foreground="coral" />
+                                    <TextBlock x:Name="DashboardWarningTextBlock"
+                                               Margin="0,8,0,0"
+                                               Foreground="DarkOrange"
+                                               FontWeight="Bold" />
+                                </StackPanel>
+                            </GroupBox>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="Kontakte">
+                    <DockPanel Margin="8">
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button Content="Aktualisieren" Click="RefreshContactsButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Erstellen" Click="CreateContactButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Löschen" Click="DeleteContactButton_Click" />
+                        </StackPanel>
+                        <DataGrid x:Name="ContactsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                  CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80" />
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="E-Mail" Binding="{Binding Email}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </TabItem>
+
+                <TabItem Header="Produkte">
+                    <DockPanel Margin="8">
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button Content="Aktualisieren" Click="RefreshProductsButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Erstellen" Click="CreateProductButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Löschen" Click="DeleteProductButton_Click" />
+                        </StackPanel>
+                        <DataGrid x:Name="ProductsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                  CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80" />
+                                <DataGridTextColumn Header="SKU" Binding="{Binding Sku}" Width="160" />
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="Netto" Binding="{Binding NetPrice}" Width="120" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </TabItem>
+
+                <TabItem Header="Rechnungen">
+                    <DockPanel Margin="8">
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button Content="Aktualisieren" Click="RefreshInvoicesButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Rechnung erstellen" Click="CreateInvoiceButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Finalisieren" Click="FinalizeInvoiceButton_Click" Margin="0,0,8,0" />
+                            <Button Content="PDF Öffnen" Click="OpenInvoicePdfButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Korrektur/Storno" Click="CreateCorrectionButton_Click" />
+                        </StackPanel>
+                        <DataGrid x:Name="InvoicesGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                  CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80" />
+                                <DataGridTextColumn Header="Nummer" Binding="{Binding DisplayNumber}" Width="160" />
+                                <DataGridTextColumn Header="Kunde" Binding="{Binding CustomerName}" Width="*" />
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120" />
+                                <DataGridTextColumn Header="Datum" Binding="{Binding InvoiceDate}" Width="120" />
+                                <DataGridTextColumn Header="Gesamt" Binding="{Binding GrossTotal}" Width="120" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </TabItem>
+
+                <TabItem Header="Aufträge">
+                    <DockPanel Margin="8">
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button Content="Aktualisieren" Click="RefreshOrdersButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Auftrag erstellen" Click="CreateOrderButton_Click" Margin="0,0,8,0" />
+                            <Button Content="In Rechnung umwandeln" Click="ConvertOrderButton_Click" />
+                        </StackPanel>
+                        <DataGrid x:Name="OrdersGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                  CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80" />
+                                <DataGridTextColumn Header="Nummer" Binding="{Binding OrderNumber}" Width="180" />
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120" />
+                                <DataGridTextColumn Header="Datum" Binding="{Binding OrderDate}" Width="120" />
+                                <DataGridTextColumn Header="Gesamt" Binding="{Binding GrossTotal}" Width="120" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </TabItem>
+
+                <TabItem Header="Zahlungen">
+                    <DockPanel Margin="8">
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button Content="Aktualisieren" Click="RefreshPaymentsButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Zahlung erfassen" Click="CreatePaymentButton_Click" />
+                        </StackPanel>
+                        <DataGrid x:Name="PaymentsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                  CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80" />
+                                <DataGridTextColumn Header="Datum" Binding="{Binding PaymentDate}" Width="120" />
+                                <DataGridTextColumn Header="Betrag" Binding="{Binding Amount}" Width="120" />
+                                <DataGridTextColumn Header="Methode" Binding="{Binding Method}" Width="160" />
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="120" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </TabItem>
+
+                <TabItem Header="Lager">
+                    <DockPanel Margin="8">
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button Content="Aktualisieren" Click="RefreshStocksButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Web-Lagerverwaltung Öffnen" Click="OpenStocksWebButton_Click" />
+                        </StackPanel>
+                        <DataGrid x:Name="StocksGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                  CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80" />
+                                <DataGridTextColumn Header="Produkt" Binding="{Binding ProductName}" Width="*" />
+                                <DataGridTextColumn Header="Typ" Binding="{Binding Type}" Width="120" />
+                                <DataGridTextColumn Header="Menge" Binding="{Binding Quantity}" Width="120" />
+                                <DataGridTextColumn Header="Referenz" Binding="{Binding Reference}" Width="180" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </TabItem>
+
+                <TabItem Header="Admin">
+                    <DockPanel Margin="8">
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button Content="Aktualisieren" Click="RefreshAdminButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Benutzer erstellen" Click="CreateUserButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Rolle erstellen" Click="CreateRoleButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Berechtigung erstellen" Click="CreatePermissionButton_Click"
+                                    Margin="0,0,8,0" />
+                            <Button Content="Rolle zu Benutzer" Click="AssignRoleToUserButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Rolle entziehen" Click="RevokeRoleFromUserButton_Click" Margin="0,0,8,0" />
+                            <Button Content="Recht zu Rolle" Click="AssignPermissionToRoleButton_Click"
+                                    Margin="0,0,8,0" />
+                            <Button Content="Effektive Rechte" Click="ShowEffectivePermissionsButton_Click"
+                                    Margin="0,0,8,0" />
+                            <Button Content="Web-Zugriffsverwaltung Öffnen" Click="OpenAdminWebButton_Click" />
+                        </StackPanel>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+
+                            <GroupBox Header="Benutzer" Margin="0,0,8,0">
+                                <DataGrid x:Name="UsersGrid" AutoGenerateColumns="False" IsReadOnly="True">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60" />
+                                        <DataGridTextColumn Header="E-Mail" Binding="{Binding Email}" Width="*" />
+                                        <DataGridTextColumn Header="Name" Binding="{Binding DisplayName}" Width="*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </GroupBox>
+
+                            <GroupBox Grid.Column="1" Header="Rollen" Margin="0,0,8,0">
+                                <DataGrid x:Name="RolesGrid" AutoGenerateColumns="False" IsReadOnly="True">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60" />
+                                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+                                        <DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </GroupBox>
+
+                            <GroupBox Grid.Column="2" Header="Berechtigungen">
+                                <DataGrid x:Name="PermissionsGrid" AutoGenerateColumns="False" IsReadOnly="True">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60" />
+                                        <DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="*" />
+                                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </GroupBox>
+                        </Grid>
+                    </DockPanel>
+                </TabItem>
+
+                <TabItem Header="Einstellungen">
+                    <ScrollViewer Margin="8">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Button Content="Laden" Click="RefreshSettingsButton_Click" Margin="0,0,8,0" />
+                                <Button Content="Speichern" Click="SaveSettingsButton_Click" Margin="0,0,8,0" />
+                                <Button Content="Web-Einstellungen Öffnen" Click="OpenSettingsWebButton_Click"
+                                        Margin="0,0,8,0" />
+                                <Button Content="API Token erstellen" Click="CreateApiTokenButton_Click" />
+                            </StackPanel>
+
+                            <UniformGrid Columns="2">
+                                <StackPanel Margin="0,0,12,8">
+                                    <TextBlock Text="Firmenname" />
+                                    <TextBox x:Name="CompanyNameTextBox" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,12,8">
+                                    <TextBlock Text="Inhaber" />
+                                    <TextBox x:Name="CompanyOwnerTextBox" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,12,8">
+                                    <TextBlock Text="StraÃŸe" />
+                                    <TextBox x:Name="CompanyStreetTextBox" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,12,8">
+                                    <TextBlock Text="PLZ" />
+                                    <TextBox x:Name="CompanyPostalCodeTextBox" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,12,8">
+                                    <TextBlock Text="Ort" />
+                                    <TextBox x:Name="CompanyCityTextBox" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,12,8">
+                                    <TextBlock Text="Land" />
+                                    <TextBox x:Name="CompanyCountryTextBox" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,12,8">
+                                    <TextBlock Text="E-Mail" />
+                                    <TextBox x:Name="CompanyEmailTextBox" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,12,8">
+                                    <TextBlock Text="Telefon" />
+                                    <TextBox x:Name="CompanyPhoneTextBox" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,12,8">
+                                    <TextBlock Text="Website" />
+                                    <TextBox x:Name="CompanyWebsiteTextBox" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,12,8">
+                                    <TextBlock Text="Steuernummer" />
+                                    <TextBox x:Name="CompanyTaxNumberTextBox" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,12,8">
+                                    <TextBlock Text="IBAN" />
+                                    <TextBox x:Name="CompanyIbanTextBox" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,12,8">
+                                    <TextBlock Text="BIC" />
+                                    <TextBox x:Name="CompanyBicTextBox" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,12,8">
+                                    <TextBlock Text="Bank" />
+                                    <TextBox x:Name="CompanyBankNameTextBox" />
+                                </StackPanel>
+                            </UniformGrid>
+
+                            <TextBlock Text="§19 UStG Hinweis" />
+                            <TextBox x:Name="InvoiceSmallBusinessNoticeTextBox"
+                                     AcceptsReturn="True"
+                                     Height="80"
+                                     TextWrapping="Wrap" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="Archiv / GoBD">
+                    <DockPanel Margin="8">
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button Content="Dokumentenarchiv Öffnen" Click="OpenArchiveWebButton_Click"
+                                    Margin="0,0,8,0" />
+                            <Button Content="GoBD Export erstellen" Click="CreateGobdExportButton_Click"
+                                    Margin="0,0,8,0" />
+                            <Button Content="Backup/Restore Öffnen" Click="OpenBackupWebButton_Click" />
+                        </StackPanel>
+
+                        <TextBlock
+                            Text="Archiv, GoBD Export und Backup/Restore werden im Browser geÖffnet bzw. als Datei gespeichert."
+                            TextWrapping="Wrap"
+                            Foreground="Gray" />
+                    </DockPanel>
+                </TabItem>
+            </TabControl>
+        </DockPanel>
+
+        <Border x:Name="LoadingOverlay"
+                Background="#99000000"
+                Visibility="Collapsed">
+            <Grid>
+                <Border Background="White"
+                        CornerRadius="12"
+                        Padding="24"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                    <StackPanel Width="260">
+                        <ProgressBar IsIndeterminate="True" Height="18" />
+                        <TextBlock x:Name="LoadingTextBlock"
+                                   Text="Lade..."
+                                   HorizontalAlignment="Center"
+                                   Margin="0,14,0,0"
+                                   FontWeight="Bold" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
